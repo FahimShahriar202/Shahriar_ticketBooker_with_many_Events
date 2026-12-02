@@ -1,6 +1,8 @@
 import dotenv from "dotenv";
 import path from "path";
 
+
+//.env file theke read korsi and config banaisi
 dotenv.config({
     path: path.join(process.cwd(), ".env")
 });

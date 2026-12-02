@@ -1,6 +1,8 @@
 import pg from "pg";
 import config from ".";
 
+
+// DB connection string use kore pool banabo
 const { Pool } = pg;
 
 if (!config.connection_string) {
@@ -9,4 +11,4 @@ if (!config.connection_string) {
 
 export const pool = new Pool({
     connectionString: config.connection_string
-});
+});  //config ansi index.ts theke
