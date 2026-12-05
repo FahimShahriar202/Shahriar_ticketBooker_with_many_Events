@@ -1,9 +1,10 @@
 import { pool } from "../../config/db";
 import { passwordHelpers } from "../../utils/passwordHelpers";
-import type { IUser } from "./auth.interface";
+import type { IUser, ISignupPayload  } from "./auth.interface";
 import { AppError } from "../../utils/AppError";
+import { jwtHelpers } from "../../utils/jwtHelpers";
 
-const signup = async (payload: IUser) => {
+const signup = async (payload: ISignupPayload) => {
 
     const { name, email, password, role = "attendee" } = payload;
 
@@ -50,6 +51,63 @@ const signup = async (payload: IUser) => {
     return result.rows[0];
 };
 
+
+// Login
+const login = async (email: string, password: string) => {
+
+    // Validate required fields
+    if (
+        typeof email !== "string" || !email.trim() ||
+        typeof password !== "string" || !password.trim()
+    ) {
+        throw new AppError(400, "Email and password are required");
+    }
+
+    // Validate email format
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        throw new AppError(400, "Invalid email address");
+    }
+
+    // Check whether the user exists
+    const isUserExists = await pool.query<IUser>(
+        `SELECT * FROM users WHERE email = $1`,
+        [email]
+    );
+
+    const user = isUserExists.rows[0];
+
+    if (!user) {
+        throw new AppError(401, "Invalid email or password");
+    }
+
+    // Compare password with hashed password
+    const isPasswordValid = await passwordHelpers.compareHash(
+        password,
+        user.password
+    );
+
+    if (!isPasswordValid) {
+        throw new AppError(401, "Invalid email or password");
+    }
+
+    // Generate JWT token
+    const token = jwtHelpers.generateToken({
+        id: user.id,
+        role: user.role
+    });
+
+    return {
+        token,
+        user: {
+            id: user.id,
+            name: user.name,
+            email: user.email,
+            role: user.role
+        }
+    };
+};
+
+
 export const authService = {
-    signup
+    signup, login
 };

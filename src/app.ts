@@ -1,6 +1,8 @@
 import express, { type Request, type Response } from "express";
 import cors from "cors";
 import authRouter from "./modules/auth/auth.routes";
+import eventRouter from "./modules/events/event.routes";
+import { globalErrorHandler } from "./middlewares/globalErrorHandler";
 
 const app = express();
 
@@ -18,5 +20,7 @@ app.get("/", (req: Request, res: Response) => {
 
 //auth function executed
 app.use("/api/v1/auth", authRouter);
+app.use("/api/v1/events", eventRouter);
 
+app.use(globalErrorHandler);
 export default app;
