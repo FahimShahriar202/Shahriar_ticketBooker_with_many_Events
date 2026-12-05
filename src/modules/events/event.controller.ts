@@ -34,6 +34,33 @@ const createEvent: RequestHandler
  };
 
 
+ const getEvents: RequestHandler = async (req, res, next) => {
+
+    try {
+        const search = req.query.search;
+
+        if (
+            search !== undefined &&
+            typeof search !== "string"
+        ) {
+            throw new AppError(400, "Invalid search parameter");
+        }
+
+        
+        const result = await eventService.getEvents(search);
+
+        res.status(200).json({
+            success: true,
+            message: "Events retrieved successfully",
+            data: result
+        })
+        
+    } catch(error: unknown) {
+        next(error);
+    }
+};
+
+
  export const eventController = {
-    createEvent
+    createEvent, getEvents
 };

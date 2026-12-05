@@ -6,9 +6,12 @@ const eventRouter = Router();
 
 eventRouter.post(
     "/",
-    authMiddleware.verifyToken,
-    authMiddleware.authorizedRoles("organizer"),
+    authMiddleware.verifyToken, authMiddleware.authorizedRoles("organizer"),
     eventController.createEvent
+);
+
+eventRouter.get(
+    "/", eventController.getEvents
 );
 
 export default eventRouter;
