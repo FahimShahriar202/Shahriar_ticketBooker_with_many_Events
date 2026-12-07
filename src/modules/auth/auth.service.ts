@@ -8,7 +8,7 @@ const signup = async (payload: ISignupPayload) => {
 
     const { name, email, password, role = "attendee" } = payload;
 
-    // Validate required fields: name, password, email egular type onno dile or empty string dile error throw korbe
+  
     if (
         typeof name !== "string" || !name.trim() ||
         typeof email !== "string" || !email.trim() ||
@@ -17,17 +17,15 @@ const signup = async (payload: ISignupPayload) => {
         throw new AppError(400, "Name, email and password are required");
     }
 
-    // Validate email format
+    
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         throw new AppError(400, "Invalid email address");
     }
 
-    // Validate role
     if (role !== "attendee" && role !== "organizer") {
         throw new AppError(400, "Invalid role");
     }
 
-    // Check whether email already exists
     const existingUser = await pool.query(
         `SELECT id FROM users WHERE email = $1`,
         [email]
@@ -37,10 +35,10 @@ const signup = async (payload: ISignupPayload) => {
         throw new AppError(409, "Email already registered");
     }
 
-    // Hash password
+
     const hashedPassword = await passwordHelpers.hashPassword(password);
 
-    // Insert user into database
+   
     const result = await pool.query(
         `INSERT INTO users (name, email, password, role)
          VALUES ($1, $2, $3, $4)
@@ -52,10 +50,10 @@ const signup = async (payload: ISignupPayload) => {
 };
 
 
-// Login
+
 const login = async (email: string, password: string) => {
 
-    // Validate required fields
+   
     if (
         typeof email !== "string" || !email.trim() ||
         typeof password !== "string" || !password.trim()
@@ -63,12 +61,12 @@ const login = async (email: string, password: string) => {
         throw new AppError(400, "Email and password are required");
     }
 
-    // Validate email format
+  
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         throw new AppError(400, "Invalid email address");
     }
 
-    // Check whether the user exists
+    
     const isUserExists = await pool.query<IUser>(
         `SELECT * FROM users WHERE email = $1`,
         [email]
@@ -80,7 +78,7 @@ const login = async (email: string, password: string) => {
         throw new AppError(401, "Invalid email or password");
     }
 
-    // Compare password with hashed password
+   
     const isPasswordValid = await passwordHelpers.compareHash(
         password,
         user.password
@@ -90,7 +88,7 @@ const login = async (email: string, password: string) => {
         throw new AppError(401, "Invalid email or password");
     }
 
-    // Generate JWT token
+    
     const token = jwtHelpers.generateToken({
         id: user.id,
         role: user.role
