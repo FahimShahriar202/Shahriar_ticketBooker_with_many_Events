@@ -8,7 +8,7 @@ This project is developed using Node.js, Express.js, TypeScript and PostgreSQL. 
 
 ## Live Links
 
-- **Live Deployment:** ticket-booker-three.vercel.app
+- **Live Deployment:** https://ticket-booker-three.vercel.app/
 
 - **GitHub Repository:** https://github.com/FahimShahriar202/Shahriar_ticketBooker_with_many_Events
 
