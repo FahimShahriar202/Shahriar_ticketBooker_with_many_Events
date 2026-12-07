@@ -128,13 +128,11 @@ const deleteEvent: RequestHandler = async (req, res, next) => {
 
     try {
 
-        const eventId = Number(req.params.id);
-        const organizerId = req.user?.id;
+        const eventId = Number(req.params.id);//api/v1/events/5 theke id = 5 ta ber kore anse
+        const organizerId = req.user?.id; 
 
-        if (
-            !Number.isInteger(eventId) ||eventId <= 0 
- 
-        ) {
+        //ultapalta event id er error
+        if (!Number.isInteger(eventId) ||eventId <= 0) {
             throw new AppError(400, "Invalid event ID");
         }
 

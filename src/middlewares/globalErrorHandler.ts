@@ -2,11 +2,7 @@ import type { ErrorRequestHandler } from "express";
 import { AppError } from "../utils/AppError";
 
 export const globalErrorHandler: ErrorRequestHandler = (
-    error,
-    req,
-    res,
-    next
-) => {
+    error, req, res,next) => {
 
     if (error instanceof AppError) {
 
@@ -18,7 +14,7 @@ export const globalErrorHandler: ErrorRequestHandler = (
         return;
     }
 
-    // PostgreSQL unique constraint violation
+
     if (error?.code === "23505") {
 
         res.status(409).json({

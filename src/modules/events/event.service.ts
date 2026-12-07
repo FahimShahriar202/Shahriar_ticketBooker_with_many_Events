@@ -326,7 +326,7 @@ const deleteEvent = async (eventId: number, organizerId: number) => {
 
 
     if (event.organizer_id !== organizerId) {
-    throw new AppError(403, "Forbidden");
+    throw new AppError(403, "Forbidden request: You are not the organizer of this event");
     }
 
     const bookingRes = await pool.query(
